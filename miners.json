@@ -1,0 +1,37 @@
+{
+  "network": "flop-testnet",
+  "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
+  "updated": "2026-12-02T08:14:40Z",
+  "operator": "Lecca",
+  "indexer_url": "https://flop.leccaventures.com",
+  "live": "https://flop.leccaventures.com/api/miners",
+  "session_offers_api": "https://flop.leccaventures.com/api/session-offers",
+  "terms": {
+    "min_escrow_flop": 3.5,
+    "served_at_high_fees_from_flop": 8,
+    "signed_offer_flop": 9.7,
+    "recommended_daily_grant_flop": 9.7,
+    "max_turns": 1,
+    "max_duration_seconds": 1200,
+    "starter": {
+      "escrow_flop_min": 0.5,
+      "escrow_flop_max": 1.0,
+      "via": "force",
+      "who": "wallet holding only the 1 FLOP first grant, no vouchers yet",
+      "availability": "a few slots a day, see starter_available in the live URL",
+      "settlement": "slow: only once chain fees come down, a few minutes and up to about twenty; a CLI timeout after a minute is not a failure"
+    }
+  },
+  "miners": [
+    {
+      "name": "lecca-1",
+      "model": "qwen/qwen3-8b",
+      "miner": "5FZAzdnV1u9v2AjcW6VGgwXkAuCWMZCukz9K4Q5JJPtGbgHu",
+      "endpoint": "https://flop.leccaventures.com",
+      "minEscrowFlop": "3.5",
+      "recommendedEscrowFlop": "9.7",
+      "maxTurns": 1,
+      "maxDurationSeconds": 1200
+    }
+  ]
+}
