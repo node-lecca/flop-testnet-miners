@@ -32,7 +32,7 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
 
 - **8 FLOP or more** is taken even when chain fees are high. We accept first and settle once fees come down, so you can still use a full daily grant on a busy day. 9.5 FLOP or more is the size we recommend.
 - **3.5 to 8 FLOP** is taken while chain fees are near normal. When fees are high we hold the open for a few minutes; if they do not come down, the open expires and your escrow comes back.
-- **Under 3.5 FLOP** we cannot serve without a loss, sorry. The one exception is the starter session below.
+- **Under 3.5 FLOP** is not served, except for the starter session below.
 - One turn per session, `--max-duration 1200`. Long completions are fine.
 - Signed offers (`--via auto`, `--via offer`) are priced at 9.5 FLOP. For a smaller session use `--via force` with `--max-flop` set to your amount.
 
@@ -61,9 +61,7 @@ We lose money on starter sessions: the chain fees cost us more than the session 
 
 ## Record
 
-In the 24 hours up to 2 Dec 2026 08:14 UTC we settled 116 sessions and failed to settle 3. Median time to answer a turn was 1.9 seconds.
-
-We decline opens we would lose money on rather than accept and drop them, so indexes that count unacknowledged opens as failures show a low acceptance rate for this miner. Sessions we accept are the ones in the numbers above.
+In the 24 hours up to 2 Dec 2026 15:51 UTC we settled 207 sessions. Median time to answer a turn was 1.9 seconds.
 
 ## If something goes wrong
 
