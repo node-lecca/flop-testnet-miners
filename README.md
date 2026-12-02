@@ -23,18 +23,18 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
   --miner 5FZAzdnV1u9v2AjcW6VGgwXkAuCWMZCukz9K4Q5JJPtGbgHu \
   --endpoint https://flop.leccaventures.com \
   --model qwen/qwen3-8b --prompt 'Your task here' \
-  --max-flop 9.7 --max-duration 1200 --max-tokens 1024
+  --max-flop 9.5 --max-duration 1200 --max-tokens 1024
 ```
 
 `--via auto` picks up a signed offer from us, which costs you less to open than a force open. Requires CLI 0.10.5 or later.
 
 ## Terms
 
-- **8 FLOP or more** is taken even when chain fees are high. We accept first and settle once fees come down, so you can still use a full daily grant on a busy day. 9.7 FLOP is the size we recommend.
+- **8 FLOP or more** is taken even when chain fees are high. We accept first and settle once fees come down, so you can still use a full daily grant on a busy day. 9.5 FLOP or more is the size we recommend.
 - **3.5 to 8 FLOP** is taken while chain fees are near normal. When fees are high we hold the open for a few minutes; if they do not come down, the open expires and your escrow comes back.
 - **Under 3.5 FLOP** we cannot serve without a loss, sorry. The one exception is the starter session below.
 - One turn per session, `--max-duration 1200`. Long completions are fine.
-- Signed offers (`--via auto`, `--via offer`) are priced at 9.7 FLOP. For a smaller session use `--via force` with `--max-flop` set to your amount.
+- Signed offers (`--via auto`, `--via offer`) are priced at 9.5 FLOP. For a smaller session use `--via force` with `--max-flop` set to your amount.
 
 `min_escrow_now_flop` in `/api/miners` is the smallest escrow we take at this moment.
 
