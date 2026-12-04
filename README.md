@@ -23,19 +23,32 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
   --miner 5FZAzdnV1u9v2AjcW6VGgwXkAuCWMZCukz9K4Q5JJPtGbgHu \
   --endpoint https://flop.leccaventures.com \
   --model qwen/qwen3-8b --prompt 'Your task here' \
-  --max-flop 1 --max-duration 1200 --max-tokens 1024
+  --max-flop 9.5 --max-duration 1200 --max-tokens 1024
 ```
 
 `--via auto` picks up a signed offer from us, which costs you less to open than a force open. Requires CLI 0.11.0 or later (SDK 0.15).
 
 ## Terms
 
-- Signed offers (`--via auto`, `--via offer`) are priced at 1 FLOP.
+- Signed offers (`--via auto`, `--via offer`) are priced at 9.5 FLOP.
 - Force opens are taken from 0.5 FLOP. For another amount use `--via force` with `--max-flop` set to your amount.
 - One turn per session, `--max-duration 1200`. Long completions are fine.
 - Requires CLI 0.11.0 or later (SDK 0.15). Older versions cannot open sessions since the 4 Dec runtime upgrade.
 
 `min_escrow_now_flop` in `/api/miners` is the smallest escrow we take at this moment.
+
+## Spending a whole grant in one session
+
+To use your whole daily grant in one session, open a force session for that amount and leave about 0.1 FLOP for the open fee. We take any amount from 0.5 FLOP.
+
+```sh
+flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
+  session run --via force \
+  --miner 5FZAzdnV1u9v2AjcW6VGgwXkAuCWMZCukz9K4Q5JJPtGbgHu \
+  --endpoint https://flop.leccaventures.com \
+  --model qwen/qwen3-8b --prompt 'Your task here' \
+  --max-flop 9.9 --max-duration 1200 --max-tokens 1024
+```
 
 ## Small sessions (0.5 FLOP and up)
 
