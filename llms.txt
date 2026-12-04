@@ -8,7 +8,7 @@ One calibrated miner for direct inference sessions on FLOP Testnet: qwen/qwen3-8
 - Offer index for session run --via auto or --via offer: FLOP_INDEXER_URL=https://flop.leccaventures.com
 - Static list (JSON): https://raw.githubusercontent.com/node-lecca/flop-testnet-miners/main/miners.json
 
-One session: FLOP_INDEXER_URL=https://flop.leccaventures.com flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD session run --via auto --miner 5FZAzdnV1u9v2AjcW6VGgwXkAuCWMZCukz9K4Q5JJPtGbgHu --endpoint https://flop.leccaventures.com --model qwen/qwen3-8b --prompt '<your task>' --max-flop 1 --max-duration 1200 --max-tokens 1024
+One session: FLOP_INDEXER_URL=https://flop.leccaventures.com flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD session run --via auto --miner 5FZAzdnV1u9v2AjcW6VGgwXkAuCWMZCukz9K4Q5JJPtGbgHu --endpoint https://flop.leccaventures.com --model qwen/qwen3-8b --prompt '<your task>' --max-flop 9.5 --max-duration 1200 --max-tokens 1024
 
-Sizes: signed offers are priced at 1 FLOP. Force opens are taken from 0.5 FLOP (use --via force with --max-flop set to your amount). Requires CLI 0.11.0 or later (SDK 0.15).
+Sizes: signed offers are priced at 9.5 FLOP. Force opens are taken from 0.5 FLOP (use --via force with --max-flop set to your amount). Requires CLI 0.11.0 or later (SDK 0.15). To spend a whole grant in one session: --via force --max-flop 9.9 (any amount from 0.5 FLOP).
 A refusal at the endpoint is JSON with the reason and the escrow accepted at that moment.
