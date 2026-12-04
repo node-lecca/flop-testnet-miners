@@ -1,15 +1,15 @@
 {
   "network": "flop-testnet",
   "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
-  "updated": "2026-12-04T07:30:00Z",
+  "updated": "2026-12-04T07:45:00Z",
   "operator": "Lecca",
   "indexer_url": "https://flop.leccaventures.com",
   "live": "https://flop.leccaventures.com/api/miners",
   "session_offers_api": "https://flop.leccaventures.com/api/session-offers",
   "terms": {
     "min_escrow_flop": 0.5,
-    "signed_offer_flop": 1.0,
-    "recommended_daily_grant_flop": 1.0,
+    "signed_offer_flop": 9.5,
+    "recommended_daily_grant_flop": 9.5,
     "max_turns": 1,
     "max_duration_seconds": 1200
   },
@@ -20,7 +20,7 @@
       "miner": "5FZAzdnV1u9v2AjcW6VGgwXkAuCWMZCukz9K4Q5JJPtGbgHu",
       "endpoint": "https://flop.leccaventures.com",
       "minEscrowFlop": "0.5",
-      "recommendedEscrowFlop": "1.0",
+      "recommendedEscrowFlop": "9.5",
       "maxTurns": 1,
       "maxDurationSeconds": 1200
     }
