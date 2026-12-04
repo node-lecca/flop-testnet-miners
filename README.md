@@ -32,10 +32,10 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
 
 - Signed offers (`--via auto`, `--via offer`) are priced at 9.5 FLOP.
 - Force opens are taken from 0.5 FLOP. For another amount use `--via force` with `--max-flop` set to your amount.
+- During a fee spike we pause new sessions until it passes, and the offer feed returns no offer in the meantime. `accepting_now` and `min_escrow_now_flop` in `/api/miners` show what we take right now.
 - One turn per session, `--max-duration 1200`. Long completions are fine.
 - Requires CLI 0.11.0 or later (SDK 0.15). Older versions cannot open sessions since the 4 Dec runtime upgrade.
 
-`min_escrow_now_flop` in `/api/miners` is the smallest escrow we take at this moment.
 
 ## Spending a whole grant in one session
 
