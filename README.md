@@ -30,16 +30,16 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
 
 ## Terms
 
-- Signed offers (`--via auto`, `--via offer`) are priced at 9.5 FLOP.
-- Force opens are taken from 0.5 FLOP. For another amount use `--via force` with `--max-flop` set to your amount.
-- During a fee spike we pause new sessions until it passes, and the offer feed returns no offer in the meantime. `accepting_now` and `min_escrow_now_flop` in `/api/miners` show what we take right now.
+- Signed offers (`--via auto`, `--via offer`) are priced by current chain fees, between 4.5 and 9.5 FLOP, so a wallet holding a 10 FLOP grant can still pay the open fee. `min_escrow_flop` in `/api/miners` is the offer price right now.
+- Force opens above 1 FLOP are taken whenever chain fees allow. `min_escrow_now_flop` shows the smallest escrow we take right now.
+- Leave room for the open fee. It is about 0.012 FLOP × `fee_multiplier` (also in `/api/miners`), so at 300x keep about 4 FLOP out of the escrow.
+- During a fee spike we pause new sessions until it passes, and the offer feed returns no offer in the meantime.
 - One turn per session, `--max-duration 1200`. Long completions are fine.
-- Requires CLI 0.11.0 or later (SDK 0.15). Older versions cannot open sessions since the 4 Dec runtime upgrade.
-
+- Requires CLI 0.11.0 or later (SDK 0.15).
 
 ## Spending a whole grant in one session
 
-To use your whole daily grant in one session, open a force session for that amount and leave about 0.1 FLOP for the open fee. We take any amount from 0.5 FLOP.
+To use your whole daily grant in one session, open a force session for your balance minus the open fee above. The command below uses 9.9, which fits when fees are low; lower it when `fee_multiplier` is high.
 
 ```sh
 flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
@@ -50,9 +50,9 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
   --max-flop 9.9 --max-duration 1200 --max-tokens 1024
 ```
 
-## Small sessions (0.5 FLOP and up)
+## Starter places (0.5 to 1 FLOP, new wallets)
 
-If your wallet only holds the 1 FLOP first grant, open a force session with what you have, leaving a little for the open fee:
+If your wallet only holds the 1 FLOP first grant and has no vouchers yet, you can open a force session from 0.5 FLOP. Places open 20 at a time as our miner earns, so check `starter_available` and `starter_slots_left` in `/api/miners` before you open. If no place is free, the open is not taken and you still pay the open fee.
 
 ```sh
 flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
@@ -62,6 +62,8 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
   --model qwen/qwen3-8b --prompt 'Your task here' \
   --max-flop 0.8 --max-duration 1200 --max-tokens 256
 ```
+
+Starter places are for a wallet's first session. After that, please come back with each daily grant and use the signed-offer command at the top of this page. There is plenty of room on eight H100 cards, so your sessions don't queue behind others.
 
 ## Record
 
