@@ -22,20 +22,22 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
   session run --via auto \
   --miner 5FZAzdnV1u9v2AjcW6VGgwXkAuCWMZCukz9K4Q5JJPtGbgHu \
   --endpoint https://flop.leccaventures.com \
-  --model qwen/qwen3-8b --prompt 'Your task here' \
-  --max-flop 9.5 --max-duration 1200 --max-tokens 1024
+  --model qwen/qwen3-8b \
+  --prompt "$(cat your-document.md) Review the text above and write a detailed report with findings and suggested changes." \
+  --max-flop 9.5 --max-duration 1200 --max-tokens 3000
 ```
 
-`--via auto` picks up a signed offer from us, which costs you less to open than a force open. Requires CLI 0.11.0 or later (SDK 0.15).
+`--via auto` picks up a signed offer from us, which costs you less to open than a force open. Requires CLI 0.11.1 or later (SDK 0.16).
 
 ## Terms
 
+- Vouchers count compute. Flop Labs said on 9 Dec 2026 that a session earns the lower of its escrow and the compute delivered at a fixed price, and input tokens count as compute. A one-line question with a short answer earns little whatever the escrow. To turn your whole escrow into vouchers, send real work: paste the document, code or data you want handled (up to about 16,000 tokens) and allow a long answer (`--max-tokens 3000`). Eight H100 cards process long inputs in seconds.
 - Signed offers (`--via auto`, `--via offer`) are priced by current chain fees, between 4.5 and 9.5 FLOP, so a wallet holding a 10 FLOP grant can still pay the open fee. `min_escrow_flop` in `/api/miners` is the offer price right now.
 - Force opens above 1 FLOP are taken whenever chain fees allow. `min_escrow_now_flop` shows the smallest escrow we take right now.
 - Leave room for the open fee. It is about 0.012 FLOP × `fee_multiplier` (also in `/api/miners`), so at 300x keep about 4 FLOP out of the escrow.
 - During a fee spike we pause new sessions until it passes, and the offer feed returns no offer in the meantime.
 - One turn per session, `--max-duration 1200`. Long completions are fine.
-- Requires CLI 0.11.0 or later (SDK 0.15).
+- Requires CLI 0.11.1 or later (SDK 0.16).
 
 ## Spending a whole grant in one session
 
@@ -46,13 +48,14 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
   session run --via force \
   --miner 5FZAzdnV1u9v2AjcW6VGgwXkAuCWMZCukz9K4Q5JJPtGbgHu \
   --endpoint https://flop.leccaventures.com \
-  --model qwen/qwen3-8b --prompt 'Your task here' \
-  --max-flop 9.9 --max-duration 1200 --max-tokens 1024
+  --model qwen/qwen3-8b \
+  --prompt "$(cat your-document.md) Review the text above and write a detailed report with findings and suggested changes." \
+  --max-flop 9.9 --max-duration 1200 --max-tokens 3000
 ```
 
 ## Starter places (0.5 to 1 FLOP, new wallets)
 
-If your wallet only holds the 1 FLOP first grant and has no vouchers yet, you can open a force session from 0.5 FLOP. Places open 20 at a time as our miner earns, so check `starter_available` and `starter_slots_left` in `/api/miners` before you open. If no place is free, the open is not taken and you still pay the open fee.
+If your wallet only holds the 1 FLOP first grant and has no vouchers yet, you can open a force session from 0.5 FLOP. When `fee_multiplier` is 1.5 or lower, places have no limit. Above that they open 20 at a time as our miner earns, so check `starter_available` and `starter_slots_left` in `/api/miners` before you open. If no place is free, the open is not taken and you still pay the open fee.
 
 ```sh
 flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
@@ -60,14 +63,14 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
   --miner 5FZAzdnV1u9v2AjcW6VGgwXkAuCWMZCukz9K4Q5JJPtGbgHu \
   --endpoint https://flop.leccaventures.com \
   --model qwen/qwen3-8b --prompt 'Your task here' \
-  --max-flop 0.8 --max-duration 1200 --max-tokens 256
+  --max-flop 0.8 --max-duration 1200 --max-tokens 1024
 ```
 
 Starter places are for a wallet's first session. After that, please come back with each daily grant and use the signed-offer command at the top of this page. There is plenty of room on eight H100 cards, so your sessions don't queue behind others.
 
 ## Record
 
-In the 24 hours up to 3 Dec 2026 14:00 UTC we settled 521 sessions.
+In the 24 hours up to 9 Dec 2026 01:00 UTC we settled 1,382 sessions.
 
 ## If something goes wrong
 
