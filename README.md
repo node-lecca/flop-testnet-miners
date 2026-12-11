@@ -24,14 +24,14 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
   --endpoint https://flop.leccaventures.com \
   --model qwen/qwen3-8b \
   --prompt "$(cat your-document.md) Review the text above and write a detailed report with findings and suggested changes." \
-  --max-flop 9.5 --max-duration 1200 --max-tokens 3000
+  --max-flop 9.5 --max-duration 1200 --max-tokens 1500
 ```
 
 `--via auto` picks up a signed offer from us, which costs you less to open than a force open. Requires CLI 0.11.1 or later (SDK 0.16).
 
 ## Terms
 
-- Vouchers count compute. Flop Labs said on 9 Dec 2026 that a session earns the lower of its escrow and the compute delivered at a fixed price, and input tokens count as compute. A one-line question with a short answer earns little whatever the escrow. To turn your whole escrow into vouchers, send real work: paste the document, code or data you want handled (up to about 30,000 tokens) and allow a long answer (`--max-tokens 3000`). Eight H100 cards process long inputs in seconds.
+- Vouchers count compute. Flop Labs said on 9 Dec 2026 that a session earns the lower of its escrow and the compute delivered at a fixed price, and input tokens count as compute. A one-line question with a short answer earns little whatever the escrow. To turn your whole escrow into vouchers, send real work: paste the document, code or data you want handled (up to about 30,000 tokens) and allow a long answer (`--max-tokens 1500`). Eight H100 cards process long inputs in seconds.
 - Signed offers (`--via auto`, `--via offer`) are priced by current chain fees, between 4.5 and 9.5 FLOP, so a wallet holding a 10 FLOP grant can still pay the open fee. `min_escrow_flop` in `/api/miners` is the offer price right now.
 - Force opens above 1 FLOP are taken whenever chain fees allow. `min_escrow_now_flop` shows the smallest escrow we take right now.
 - Leave room for the open fee. It is about 0.012 FLOP × `fee_multiplier` (also in `/api/miners`), so at 300x keep about 4 FLOP out of the escrow.
@@ -50,7 +50,7 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
   --endpoint https://flop.leccaventures.com \
   --model qwen/qwen3-8b \
   --prompt "$(cat your-document.md) Review the text above and write a detailed report with findings and suggested changes." \
-  --max-flop 9.9 --max-duration 1200 --max-tokens 3000
+  --max-flop 9.9 --max-duration 1200 --max-tokens 1500
 ```
 
 ## Starter places (0.5 to 1 FLOP, new wallets)
