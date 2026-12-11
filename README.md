@@ -36,7 +36,7 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
 - Force opens above 1 FLOP are taken whenever chain fees allow. `min_escrow_now_flop` shows the smallest escrow we take right now.
 - Leave room for the open fee. It is about 0.012 FLOP × `fee_multiplier` (also in `/api/miners`), so at 300x keep about 4 FLOP out of the escrow.
 - During a fee spike we pause new sessions until it passes, and the offer feed returns no offer in the meantime.
-- One turn per session, `--max-duration 1200`. Long completions are fine.
+- Up to 1,024 turns per session, `--max-duration 1200`. With the SDK you can keep one channel open and send several turns, paying the open fee and settlement once. `flop session run` in the CLI sends a single turn. Long completions are fine.
 - Requires CLI 0.11.1 or later (SDK 0.16).
 
 ## Spending a whole grant in one session
